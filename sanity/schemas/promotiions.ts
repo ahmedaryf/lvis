@@ -30,6 +30,12 @@ export const promotions = defineType({
               type: "string",
               validation: (Rule) => Rule.required(),
             }),
+            defineField({
+              name: "itemImage",
+              title: "Item Image",
+              type: "image",
+              options: { hotspot: true },
+            }),
           ],
         },
       ],
