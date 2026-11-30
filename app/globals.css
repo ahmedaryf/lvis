@@ -213,3 +213,101 @@
   width: 420px;
   margin: 20px auto;
 }
+
+/* Promotion card entrance */
+
+.promotion-card {
+  animation: promotionFadeIn 0.7s ease both;
+}
+
+@keyframes promotionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero floating elements */
+
+.hero-orb-one {
+  animation: floatOrbOne 6s ease-in-out infinite;
+}
+
+.hero-orb-two {
+  animation: floatOrbTwo 7s ease-in-out infinite;
+}
+
+.hero-ring {
+  animation: rotateRing 45s linear infinite;
+}
+
+.hero-glow {
+  animation: glowPulse 5s ease-in-out infinite alternate;
+}
+
+@keyframes floatOrbOne {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(15px, -25px);
+  }
+}
+
+@keyframes floatOrbTwo {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-15px, 30px);
+  }
+}
+
+@keyframes rotateRing {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes glowPulse {
+  from {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+
+  to {
+    transform: scale(1.15);
+    opacity: 0.65;
+  }
+}
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .promotion-card,
+  .hero-orb-one,
+  .hero-orb-two,
+  .hero-ring,
+  .hero-glow {
+    animation: none !important;
+  }
+
+  .promotion-card *,
+  .promotion-card::before,
+  .promotion-card::after {
+    transition: none !important;
+  }
+}
