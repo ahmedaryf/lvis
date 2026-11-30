@@ -57,12 +57,14 @@
 import { client } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
 import PromotionsClient from "../components/PromotionsClient";
+import PromotionsHero from "../components/PromotionsHero";
 import HotelPromotion from "../components/HotelPromotion";
 
 async function getPromotionsData() {
   const query = `*[_type == "promotions"] | order(_createdAt desc)[0] {
     title,
     coverPhoto,
+    firstCard,
     promotionList[] {
       itemName,
       itemImage
@@ -75,10 +77,6 @@ async function getPromotionsData() {
 export default async function PromotionsPage() {
   const promotion = await getPromotionsData();
 
-  const coverImage = promotion?.coverPhoto
-    ? urlFor(promotion.coverPhoto)
-    : undefined;
-
   const items = (promotion?.promotionList ?? []).map((item: any) => ({
     itemName: item.itemName,
     itemImage: item.itemImage ? urlFor(item.itemImage) : undefined,
@@ -86,11 +84,9 @@ export default async function PromotionsPage() {
 
   return (
     <div>
-      <PromotionsClient
-        title={promotion?.title || "Promotions"}
-        items={items}
-      />
-      <HotelPromotion />
+      <PromotionsHero />
+      <HotelPromotion data={promotion} />
+      <PromotionsClient items={items} />
     </div>
   );
 }
